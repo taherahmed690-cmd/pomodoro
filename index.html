@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شرح طريقة بومودورو</title>
+  <style>
+    :root {
+      --bg: #0e1726;
+      --surface: #15203b;
+      --surface-alt: #1f2a49;
+      --text: #eef2ff;
+      --muted: #a6b0d2;
+      --accent: #60a5fa;
+      --accent-2: #38bdf8;
+      --success: #34d399;
+      --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      font-family: "Cairo", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), transparent 24%),
+        linear-gradient(180deg, #0a1221 0%, #101a33 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 18px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1200px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0 72px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+
+    .hero-content {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 28px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5vw, 4.4rem);
+      margin-bottom: 18px;
+    }
+
+    .hero-text {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #08233c;
+      box-shadow: 0 18px 40px rgba(56, 189, 248, 0.2);
+    }
+
+    .button.secondary {
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      background: transparent;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent-2);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      width: fit-content;
+      margin-bottom: 22px;
+    }
+
+    .hero-image-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      min-height: 540px;
+    }
+
+    .hero-image-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.12), rgba(15, 23, 42, 0.65));
+      pointer-events: none;
+    }
+
+    .hero-image-card img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .grid-3 {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 36px;
+    }
+
+    .feature-card,
+    .resource-card,
+    .faq-card,
+    .plan-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+      min-height: 180px;
+    }
+
+    .feature-card h3,
+    .resource-card h3,
+    .plan-card h3 {
+      margin-top: 16px;
+      margin-bottom: 12px;
+      font-size: 1.18rem;
+    }
+
+    .feature-card p,
+    .resource-card p,
+    .plan-card p,
+    .faq-card p {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 1.55rem;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent-2);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3vw, 2.4rem);
+      margin-bottom: 18px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 22px;
+      margin-top: 12px;
+    }
+
+    .step-card {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 20px;
+      align-items: start;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 22px;
+      padding: 24px;
+    }
+
+    .step-number {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.04));
+      display: grid;
+      place-items: center;
+      font-size: 1.7rem;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .timer-card {
+      display: grid;
+      gap: 22px;
+      padding: 32px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.9));
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .timer-display {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .timer-circle {
+      width: 152px;
+      height: 152px;
+      border-radius: 50%;
+      background: radial-gradient(circle at top, rgba(56, 189, 248, 0.2), transparent 52%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      display: grid;
+      place-items: center;
+      font-size: 2.4rem;
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+    }
+
+    .timer-detail {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .timer-detail h4 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .timer-detail p {
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .timer-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .small-button {
+      border-radius: 999px;
+      padding: 12px 20px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease;
+    }
+
+    .small-button:hover {
+      transform: translateY(-1px);
+    }
+
+    .small-button.start {
+      background: var(--accent-2);
+      color: #08233c;
+    }
+
+    .small-button.pause {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .resources {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 20px;
+    }
+
+    .faq-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .faq-card h3 {
+      margin-bottom: 14px;
+    }
+
+    .footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .highlight {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image-card {
+        min-height: 420px;
+      }
+
+      .grid-3,
+      .resources {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: calc(100% - 20px);
+      }
+
+      .hero-content,
+      .feature-card,
+      .resource-card,
+      .plan-card,
+      .faq-card,
+      .timer-card,
+      .step-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-content">
+        <span class="hero-tag">تقنية بومودورو</span>
+        <h1 class="hero-title">نظم وقتك وارتقِ بتركيزك خطوة بخطوة</h1>
+        <p class="hero-text">استخدم طريقة بومودورو لتنفيذ مهامك بشكل أكثر فعالية، مع فترات تركيز قصيرة واستراحات منتظمة. هذه الصفحة تشرح الطريقة، الفوائد، وخطة التطبيق العملية.</p>
+        <div class="hero-actions">
+          <a href="#how-it-works" class="button secondary">كيف تعمل؟</a>
+          <a href="#timer" class="button primary">ابدأ الآن</a>
+        </div>
+        <div class="grid-3">
+          <div class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>زيادة التركيز</h3>
+            <p>تركيز كامل على مهمة واحدة دون مشتتات، ثم استراحة لتجديد الطاقة.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⏱️</div>
+            <h3>فترات ثابتة</h3>
+            <p>25 دقيقة عمل، 5 دقائق راحة، و4 جلسات بعدها استراحة أطول.</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>المتابعة بسهولة</h3>
+            <p>سجل عدد جلسات البومودورو يومياً وتحكم بنفسك في الإنتاجية.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image-card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80" alt="شخص يعمل بتركيز مع ساعة ودفتر ملاحظات" />
+      </div>
+    </header>
+
+    <section id="how-it-works">
+      <h2 class="section-title">كيف تعمل طريقة بومودورو؟</h2>
+      <p class="section-subtitle">طريقة بسيطة تحوّل العمل إلى سلسلة من الجلسات القصيرة المضبوطة بالوقت، ليكون لديك تصميم واضح للإنتاجية.</p>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <div>
+            <h3>اختر المهمة</h3>
+            <p>حدد المهمة التي تريد إنجازها بوضوح، سواء كانت دراسة، كتابة، أو تطوير مشروع.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <div>
+            <h3>اضبط المؤقت لـ25 دقيقة</h3>
+            <p>اعمل بدون انقطاع لمدة 25 دقيقة كاملة، ثم توقّف فور انتهاء الوقت.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <div>
+            <h3>خذ استراحة 5 دقائق</h3>
+            <p>ابتعد عن الشاشة، تفسح المجال للتفكير، وتشرب ماء أو تمارس تمرين بسيط.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <div class="step-number">4</div>
+          <div>
+            <h3>كرر 4 مرات</h3>
+            <p>بعد أربع جلسات بومودورو، خذ استراحة أطول من 15 إلى 30 دقيقة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 48px; display: grid; gap: 32px;">
+      <div class="timer-card" id="timer">
+        <div class="timer-display">
+          <div class="timer-circle" id="timerValue">25:00</div>
+          <div class="timer-detail">
+            <h4>مؤقت بومودورو تفاعلي</h4>
+            <p>ابدأ بمهمة واحدة الآن وشاهد كيف تساعدك الفواصل القصيرة في الحفاظ على حدة الذهن.</p>
+            <div class="timer-buttons">
+              <button class="small-button start" id="startBtn">ابدأ</button>
+              <button class="small-button pause" id="pauseBtn">إيقاف</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="section-title">أمثلة على استخدام بومودورو</h2>
+        <p class="section-subtitle">يمكن تطبيقها على الدراسة، كتابة المحتوى، تصميم، برمجة، أو تنظيم المهام اليومية.</p>
+        <div class="resources">
+          <div class="resource-card">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="دفتر ملاحظات وكمبيوتر" />
+            <h3>طالب أو باحث</h3>
+            <p>قسم مراجعتك إلى جلسات قصيرة لتحافظ على التركيز دون أن تنفذ طاقتك.</p>
+          </div>
+          <div class="resource-card">
+            <img src="https://images.unsplash.com/photo-1527257142750-360c6f5a06c5?auto=format&fit=crop&w=800&q=80" alt="شخص يستخدم ساعة ورقي" />
+            <h3>مطور أو مصمم</h3>
+            <p>استخدم البومودورو لتنفيذ كود أو تصميم جزء من المشروع قبل التبديل إلى مهمة أخرى.</p>
+          </div>
+          <div class="resource-card">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" alt="مكتب مرتب مع خطة يومية" />
+            <h3>منظم حياة</h3>
+            <p>خطط واجباتك المنزلية أو المهنية بوضوح، مع راحة قصيرة بعد كل تركيز.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 48px;">
+      <h2 class="section-title">نصائح لتطبيق ناجح</h2>
+      <p class="section-subtitle">يمكن تعديل أوقات بومودورو حسب احتياجك، لكن سر النجاح هو الانتظام في الأداء.</p>
+      <div class="grid-3">
+        <div class="plan-card">
+          <h3>ابدأ بقائمة مهام</h3>
+          <p>اكتب مهام اليوم وحدد عدد جلسات البومودورو لكل مهمة قبل أن تبدأ.</p>
+        </div>
+        <div class="plan-card">
+          <h3>قلل المشتتات</h3>
+          <p>أوقف الإشعارات وأغلق التطبيقات غير الضرورية حتى تعمل بتركيز كامل.</p>
+        </div>
+        <div class="plan-card">
+          <h3>راعي صحتك</h3>
+          <p>خلال الاستراحات القصيرة تحرك، اشرب ماء، وتنفس بعمق لتحافظ على نشاطك.</p>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top: 48px;">
+      <h2 class="section-title">أسئلة شائعة</h2>
+      <div class="faq-grid">
+        <div class="faq-card">
+          <h3>هل يمكن تغيير المدة من 25 دقيقة؟</h3>
+          <p>نعم، يمكن تعديلها للأطول أو الأقصر حسب نوع المهمة، لكن التوازن بين العمل والراحة هو الأهم.</p>
+        </div>
+        <div class="faq-card">
+          <h3>ماذا أفعل أثناء الاستراحة القصيرة؟</h3>
+          <p>ابتعد عن الشاشة، مارس تمارين بسيطة، أو تنفس بعمق حتى تعود إلى المهمة بنشاط.</p>
+        </div>
+        <div class="faq-card">
+          <h3>هل البومودورو مناسب للعمل الجماعي؟</h3>
+          <p>يمكن تطبيقه في فرق صغيرة إذا اتفق الجميع على فترات العمل والاستراحة، ليزيد الإنتاجية والتركيز.</p>
+        </div>
+      </div>
+    </section>
+
+
+  </div>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const timerValue = document.getElementById('timerValue');
+    let timer = 25 * 60;
+    let intervalId = null;
+
+    function formatTime(seconds) {
+      const min = Math.floor(seconds / 60).toString().padStart(2, '0');
+      const sec = (seconds % 60).toString().padStart(2, '0');
+      return `${min}:${sec}`;
+    }
+
+    function updateDisplay() {
+      timerValue.textContent = formatTime(timer);
+    }
+
+    function startTimer() {
+      if (intervalId) return;
+      intervalId = setInterval(() => {
+        if (timer <= 0) {
+          clearInterval(intervalId);
+          intervalId = null;
+          timer = 25 * 60;
+          updateDisplay();
+          alert('انتهت جلسة البومودورو! حان الوقت لأخذ استراحة.');
+          return;
+        }
+        timer -= 1;
+        updateDisplay();
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+
+    startBtn.addEventListener('click', startTimer);
+    pauseBtn.addEventListener('click', pauseTimer);
+    updateDisplay();
+  </script>
+</body>
+</html>
